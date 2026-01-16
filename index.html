@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>水喝千束 纪念版界面</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+    body{
+        margin:0;
+        padding:0;
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+        background:linear-gradient(135deg,#f3f6ff,#e8f0ff);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        min-height:100vh;
+    }
+    .card{
+        background:#fff;
+        border-radius:18px;
+        padding:28px 30px 24px;
+        width:100%;
+        max-width:420px;
+        box-shadow:0 12px 32px rgba(0,0,0,.08);
+        animation:fadeIn .4s ease;
+    }
+    @keyframes fadeIn{
+        from{opacity:0; transform:translateY(10px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+    .title{
+        font-size:22px;
+        font-weight:700;
+        text-align:center;
+        margin-bottom:6px;
+        color:#222;
+    }
+    .sub{
+        text-align:center;
+        font-size:13px;
+        color:#888;
+        margin-bottom:10px;
+    }
+    .life{
+        text-align:center;
+        font-size:12px;
+        color:#999;
+        margin-bottom:18px;
+    }
+    .amount-box{
+        display:flex;
+        flex-wrap:wrap;
+        gap:10px;
+        justify-content:center;
+        margin-bottom:18px;
+    }
+    .amount-btn{
+        padding:10px 18px;
+        border-radius:12px;
+        border:1px solid #d0d7ff;
+        background:#f7f9ff;
+        cursor:pointer;
+        font-size:15px;
+        transition:.15s;
+    }
+    .amount-btn:hover{
+        background:#e9efff;
+    }
+    .amount-btn.active{
+        background:#2b7cff;
+        color:#fff;
+        border-color:#2b7cff;
+        box-shadow:0 6px 16px rgba(43,124,255,.35);
+    }
+    .input-box{
+        margin-top:10px;
+        text-align:center;
+    }
+    .input-box input{
+        width:160px;
+        padding:10px 12px;
+        border-radius:10px;
+        border:1px solid #d0d7ff;
+        font-size:15px;
+        text-align:center;
+        outline:none;
+        transition:.15s;
+    }
+    .input-box input:focus{
+        border-color:#2b7cff;
+        box-shadow:0 0 0 3px rgba(43,124,255,.15);
+    }
+    .btn-pay{
+        width:100%;
+        margin-top:22px;
+        padding:12px 0;
+        border:none;
+        border-radius:999px;
+        background:linear-gradient(135deg,#2b7cff,#5a9bff);
+        color:#fff;
+        font-size:16px;
+        font-weight:600;
+        cursor:pointer;
+        box-shadow:0 8px 20px rgba(43,124,255,.35);
+        transition:.15s;
+    }
+    .btn-pay:active{
+        transform:translateY(1px);
+        box-shadow:0 4px 10px rgba(43,124,255,.25);
+    }
+
+    /* ===== 弹窗样式 ===== */
+    .modal-mask{
+        position:fixed;
+        left:0; top:0;
+        width:100%; height:100%;
+        background:rgba(0,0,0,.35);
+        display:none;
+        align-items:center;
+        justify-content:center;
+        animation:fadeIn .25s ease;
+    }
+    .modal{
+        background:#fff;
+        padding:24px 26px;
+        border-radius:16px;
+        width:80%;
+        max-width:320px;
+        text-align:center;
+        box-shadow:0 10px 28px rgba(0,0,0,.15);
+        animation:pop .25s ease;
+    }
+    @keyframes pop{
+        from{opacity:0; transform:scale(.9);}
+        to{opacity:1; transform:scale(1);}
+    }
+    .modal-title{
+        font-size:18px;
+        font-weight:700;
+        margin-bottom:10px;
+        color:#222;
+    }
+    .modal-text{
+        font-size:14px;
+        color:#666;
+        line-height:1.6;
+    }
+    .modal-btn{
+        margin-top:18px;
+        padding:10px 0;
+        width:100%;
+        border:none;
+        border-radius:10px;
+        background:#2b7cff;
+        color:#fff;
+        font-size:15px;
+        cursor:pointer;
+    }
+
+    .countdown{
+        margin-top:14px;
+        text-align:center;
+        font-size:12px;
+        color:#777;
+    }
+    .countdown span{
+        font-weight:600;
+        color:#2b7cff;
+    }
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="title">水喝千束 支付界面</div>
+    <div class="sub">请选择纪念金额（无任何支付行为）</div>
+    <div class="life">存活时间：1天</div>
+
+    <div class="amount-box">
+        <div class="amount-btn" data-v="5">￥5</div>
+        <div class="amount-btn" data-v="10">￥10</div>
+        <div class="amount-btn" data-v="20">￥20</div>
+        <div class="amount-btn" data-v="50">￥50</div>
+        <div class="amount-btn" data-v="100">￥100</div>
+    </div>
+
+    <div class="input-box">
+        <input type="number" step="0.01" id="moneyInput" placeholder="自定义金额">
+    </div>
+
+    <!-- 点击后弹出对话框（纪念版，无支付） -->
+    <button class="btn-pay" type="button" onclick="openModal()">纪念一下</button>
+
+    <div class="countdown" id="countdownBox">
+        距离 2029-02-02 00:00 还有：<br>
+        <span id="cd-day">0</span> 天
+        <span id="cd-hour">0</span> 时
+        <span id="cd-min">0</span> 分
+        <span id="cd-sec">0</span> 秒
+    </div>
+</div>
+
+<!-- ===== 弹窗结构 ===== -->
+<div class="modal-mask" id="modalMask">
+    <div class="modal">
+        <div class="modal-title">支付完成</div>
+        <div class="modal-text">
+            （纪念版界面）<br>
+            本操作未进行任何真实支付行为。
+        </div>
+        <button class="modal-btn" onclick="closeModal()">好的</button>
+    </div>
+</div>
+
+<script>
+/* ===== 金额按钮逻辑 ===== */
+const btns = document.querySelectorAll('.amount-btn');
+const input = document.getElementById('moneyInput');
+
+btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        btns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        input.value = btn.dataset.v;
+    });
+});
+
+/* ===== 弹窗逻辑（纪念版，无支付行为） ===== */
+function openModal(){
+    document.getElementById('modalMask').style.display = 'flex';
+}
+function closeModal(){
+    document.getElementById('modalMask').style.display = 'none';
+}
+
+/* ===== 2029-02-02 倒计时 ===== */
+const targetTime = new Date('2029-02-02T00:00:00+08:00').getTime();
+const dayEl = document.getElementById('cd-day');
+const hourEl = document.getElementById('cd-hour');
+const minEl = document.getElementById('cd-min');
+const secEl = document.getElementById('cd-sec');
+
+function updateCountdown(){
+    const now = Date.now();
+    let diff = targetTime - now;
+
+    if (diff <= 0){
+        dayEl.textContent = 0;
+        hourEl.textContent = 0;
+        minEl.textContent = 0;
+        secEl.textContent = 0;
+        return;
+    }
+
+    const sec = Math.floor(diff / 1000);
+    const d = Math.floor(sec / 86400);
+    const h = Math.floor(sec % 86400 / 3600);
+    const m = Math.floor(sec % 3600 / 60);
+    const s = sec % 60;
+
+    dayEl.textContent = d;
+    hourEl.textContent = h;
+    minEl.textContent = m;
+    secEl.textContent = s;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
